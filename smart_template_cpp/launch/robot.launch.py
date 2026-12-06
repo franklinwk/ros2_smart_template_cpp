@@ -73,8 +73,8 @@ def generate_launch_description():
     )
     arg_controller_spawner_timeout = DeclareLaunchArgument(
         "controller_spawner_timeout",
-        default_value="10",
-        description="Timeout used when spawing controllers"
+        default_value="60",
+        description="Seconds each controller spawner waits for the controller manager (first launches can be slow)"
     )
 
     # Launch Configurations
