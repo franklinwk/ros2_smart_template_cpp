@@ -25,6 +25,10 @@ class WorldPoseListener(Node):
         msg.child_frame_id = 'base_link'
 
         # Broadcast the updated static transform
+        # Note: only the first world_pose takes effect. StaticTransformBroadcaster.sendTransform ignores
+        # transforms for a child_frame_id it has already sent, and keeps publishing the first one.
+        # To accept new registrations, publish TFMessage on /tf_static with an own transient-local publisher.
+        # The tf_world node in robot.launch.py also publishes world -> base_link (identity).
         self.broadcaster.sendTransform(msg)
         self.get_logger().info("Updated static transform world -> base_link published.")
 
